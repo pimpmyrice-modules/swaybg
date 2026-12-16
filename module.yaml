@@ -5,9 +5,9 @@ os:
 on_events:
     theme_apply:
     -   action: shell
-        command: swaybg -m {{wallpaper.mode}} -i '{{wallpaper.path}}' -c '{{normal.bg}}'
+        command: swaybg -m {{wallpaper.mode}} -i '{{wallpaper.path}}' -c '{{normal.bg.hex}}'
         detached: true
+    # Then stop the swaybg instances older than 3 seconds. A detached
+    # command runs without a shell, so this one is awaited.
     -   action: shell
-        # kill all processes older than 3 seconds
-        command: sleep 1 && pgrep swaybg -O 3 | xargs kill
-        detached: true
+        command: sleep 1; pkill -O 3 swaybg || true
